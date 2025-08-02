@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Records - Wellnix</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700&family=Rambla:wght@400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #FFFFFF;
+            color: #1E1E1E;
+            font-family: 'Raleway', sans-serif;
+        }
+        
+        .screen {
+            position: relative;
+            width: 393px;
+            height: 852px;
+            background: #FFFFFF;
+            overflow-y: auto;
+        }
+        
+        /* Header */
+        .header {
+            position: relative;
+            padding: 20px 16px 16px;
+            background: linear-gradient(135deg, #EDECF4 0%, #F8F8F8 100%);
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title {
+            font-family: 'Raleway';
+            font-style: normal;
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 32px;
+            color: #1E1E1E;
+        }
+        
+        .add-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1E1E1E;
+            border: none;
+            color: white;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .search-bar {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 1px solid #E0E0E0;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #FFFFFF;
+            color: #1E1E1E;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #616161;
+            font-size: 18px;
+        }
+        
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-tab {
+            padding: 8px 16px;
+            border: 1px solid #E0E0E0;
+            border-radius: 20px;
+            background: #FFFFFF;
+            color: #616161;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .filter-tab.active {
+            background: #8B5CF6;
+            color: white;
+            border-color: #8B5CF6;
+        }
+        
+        /* Content */
+        .content {
+            padding: 0 16px 100px;
+        }
+        
+        .section-title {
+            font-family: 'Raleway';
+            font-style: normal;
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 24px;
+            color: #1E1E1E;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-icon {
+            width: 20px;
+            height: 20px;
+            color: #8B5CF6;
+        }
+        
+        /* Document Cards */
+        .document-card {
+            background: #EDECF4;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #E0E0E0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .document-card:hover {
+            background: #E0E0E0;
+            transform: translateY(-2px);
+        }
+        
+        .document-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .document-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .icon-lab { background: #8B5CF6; }
+        .icon-prescription { background: #10B981; }
+        .icon-vaccine { background: #F59E0B; }
+        .icon-report { background: #EF4444; }
+        
+        .document-info {
+            flex: 1;
+        }
+        
+        .document-title {
+            font-family: 'Raleway';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 20px;
+            color: #1E1E1E;
+            margin-bottom: 4px;
+        }
+        
+        .document-meta {
+            font-family: 'Rambla';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 16px;
+            color: #616161;
+        }
+        
+        .document-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #1E1E1E;
+        }
+        
+        .document-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid #E0E0E0;
+        }
+        
+        .document-date {
+            font-family: 'Rambla';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 16px;
+            color: #616161;
+        }
+        
+        .document-size {
+            font-family: 'Rambla';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 16px;
+            color: #616161;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            width: 375px;
+            height: 56px;
+            left: 9px;
+            top: 763px;
+            background: #FFFFFF;
+            box-shadow: 0px -1px 4px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 16px 32px;
+            gap: 61px;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(30, 30, 30, 0.62);
+        }
+        
+        .nav-icon.active {
+            color: #1E1E1E;
+        }
+        
+        .nav-text {
+            font-family: 'Raleway';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 10px;
+            line-height: 12px;
+            text-align: center;
+            letter-spacing: -0.24px;
+            color: #616161;
+        }
+        
+        .nav-text.active {
+            color: #000000;
+        }
+        
+        /* Grid Icon */
+        .grid-icon {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 2px;
+            width: 16px;
+            height: 16px;
+        }
+        
+        .grid-square {
+            background: currentColor;
+            border-radius: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="screen">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <button class="back-btn">←</button>
+                <h1 class="title">Health Records</h1>
+                <button class="add-btn">+</button>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-bar" placeholder="Search health records...">
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <div class="filter-tab active">All</div>
+                <div class="filter-tab">Lab Results</div>
+                <div class="filter-tab">Prescriptions</div>
+                <div class="filter-tab">Vaccines</div>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <!-- Recent Documents -->
+            <div class="section-title">
+                <span class="section-icon">📄</span>
+                Recent Documents
+            </div>
+            
+            <div class="document-card">
+                <div class="document-header">
+                    <div class="document-icon icon-lab">🔬</div>
+                    <div class="document-info">
+                        <div class="document-title">Blood Test Results</div>
+                        <div class="document-meta">Dr. Santos • Maria Santos</div>
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn">👁️</button>
+                        <button class="action-btn">📤</button>
+                    </div>
+                </div>
+                <div class="document-details">
+                    <div class="document-date">July 15, 2025</div>
+                    <div class="document-size">2.4 MB</div>
+                </div>
+            </div>
+            
+            <div class="document-card">
+                <div class="document-header">
+                    <div class="document-icon icon-prescription">💊</div>
+                    <div class="document-info">
+                        <div class="document-title">Metformin Prescription</div>
+                        <div class="document-meta">Dr. Garcia • Juan Santos</div>
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn">👁️</button>
+                        <button class="action-btn">📤</button>
+                    </div>
+                </div>
+                <div class="document-details">
+                    <div class="document-date">July 10, 2025</div>
+                    <div class="document-size">1.2 MB</div>
+                </div>
+            </div>
+            
+            <div class="document-card">
+                <div class="document-header">
+                    <div class="document-icon icon-vaccine">💉</div>
+                    <div class="document-info">
+                        <div class="document-title">COVID-19 Vaccine Record</div>
+                        <div class="document-meta">Health Center • Ana Santos</div>
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn">👁️</button>
+                        <button class="action-btn">📤</button>
+                    </div>
+                </div>
+                <div class="document-details">
+                    <div class="document-date">June 28, 2025</div>
+                    <div class="document-size">3.1 MB</div>
+                </div>
+            </div>
+            
+            <div class="document-card">
+                <div class="document-header">
+                    <div class="document-icon icon-report">📋</div>
+                    <div class="document-info">
+                        <div class="document-title">Annual Physical Report</div>
+                        <div class="document-meta">Dr. Martinez • Roberto Santos</div>
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn">👁️</button>
+                        <button class="action-btn">📤</button>
+                    </div>
+                </div>
+                <div class="document-details">
+                    <div class="document-date">June 15, 2025</div>
+                    <div class="document-size">4.7 MB</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item">
+                <div class="nav-icon">
+                    <div class="grid-icon">
+                        <div class="grid-square"></div>
+                        <div class="grid-square"></div>
+                        <div class="grid-square"></div>
+                        <div class="grid-square"></div>
+                    </div>
+                </div>
+                <div class="nav-text">Home</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">👥</div>
+                <div class="nav-text">Family</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon active">📄</div>
+                <div class="nav-text active">Records</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">⚙️</div>
+                <div class="nav-text">Settings</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
